@@ -1,16 +1,50 @@
-# React + Vite
+# PetPodeIr
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Guia para tutores encontrarem onde ir com o pet sem surpresa na porta. Cada lugar mostra as regras reais de entrada, porte aceito, taxas e contato direto.
 
-Currently, two official plugins are available:
+## Telas do projeto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Explorar lugares e mapa
+Busca por cidade ou região, controle de raio com o cachorrinho correndo na barra, filtros por necessidade do pet, cards com carrossel manual e mapa lateral de Barra da Lagoa.
 
-## React Compiler
+![Tela Explorar](docs/screenshots/explore.png)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Planos e como funciona
+Valores mensais para lugares, clínicas veterinárias, médicos autônomos e lojas da vitrine, com simulador de quantidade de produtos e passo a passo de publicação.
 
-## Expanding the Oxlint configuration
+![Tela de Planos](docs/screenshots/plans.png)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Vitrine Pet
+Seleção de acessórios e itens de viagem com busca, ordenação, filtros por categoria e indicação da loja parceira de origem.
+
+![Tela da Vitrine](docs/screenshots/vitrine.png)
+
+### Médicos Veterinários
+Lista de profissionais com CRMV, especialidade, clínicas onde atendem e contato direto por Instagram ou WhatsApp.
+
+![Tela de Médicos Veterinários](docs/screenshots/vets.png)
+
+### Login de parceiros
+Acesso para lugares, clínicas e lojas com mascote interativo que acompanha o cursor, cobre os olhos ao digitar a senha e espia quando você clica para revelar.
+
+![Tela de Login](docs/screenshots/login.png)
+
+## Stack
+
+- React 19 + Vite 8
+- Tailwind CSS v4
+- Lucide React
+- Tipografia: Fraunces e Figtree
+
+## Rodar localmente
+
+```bash
+npm install
+npm run dev
+```
+
+Para gerar o build de produção:
+
+```bash
+npm run build
+```
