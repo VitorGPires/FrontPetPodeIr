@@ -348,33 +348,28 @@ export default function VitrinePage({ onBackToExplore, onOpenPlans }) {
                   key={cat.id}
                   type="button"
                   onClick={() => setCategoryFilter(cat.id)}
-                  className={`group rounded-[10px] border p-3.5 text-left transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md active:scale-[0.98] cursor-pointer flex items-center gap-3 ${
-                    isSelected ? cat.activeBg : cat.bg
+                  aria-pressed={isSelected}
+                  className={`group pet-card pet-card-hover pet-focus-ring min-h-[44px] p-3.5 text-left cursor-pointer flex items-center gap-3 ${
+                    isSelected ? 'pet-card-active' : ''
                   }`}
                 >
-                  <div className="w-14 h-14 flex items-center justify-center shrink-0 transition-transform duration-300 ease-out group-hover:scale-115 group-hover:-rotate-6">
+                  <div className="w-14 h-14 rounded-[14px] pet-surface-soft flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-[1.06] motion-reduce:transition-none">
                     <img
                       src={cat.icon}
                       alt=""
-                      className={`w-full h-full object-contain scale-110 drop-shadow-xs transition-transform duration-300 ${
-                        isSelected ? 'scale-115' : ''
-                      }`}
+                      className="w-full h-full object-contain scale-105 drop-shadow-xs"
                       loading="lazy"
                     />
                   </div>
                   <div className="min-w-0">
                     <p
-                      className={`text-[14px] font-bold truncate ${
-                        isSelected && cat.id === 'all' ? 'text-[#FFFFFF]' : 'text-[#172B24]'
+                      className={`font-heading text-[15px] font-bold truncate ${
+                        isSelected ? 'text-[#BF4616]' : 'text-[#172B24]'
                       }`}
                     >
                       {cat.label}
                     </p>
-                    <p
-                      className={`text-[12px] ${
-                        isSelected && cat.id === 'all' ? 'text-[#E5E0D6]' : 'text-[#66706B]'
-                      }`}
-                    >
+                    <p className="text-[13px] text-[#4B5550]">
                       {cat.sub}
                     </p>
                   </div>
@@ -387,7 +382,7 @@ export default function VitrinePage({ onBackToExplore, onOpenPlans }) {
         {/* Product Grid */}
         <RevealOnScroll delay={90} className="mt-7">
           {filteredProducts.length === 0 ? (
-            <div className="rounded-[12px] bg-[#FFFFFF] border border-[#E5E0D6] p-10 text-center">
+            <div className="pet-card p-10 text-center">
               <p className="font-heading text-[20px] font-bold text-[#172B24]">
                 Nenhum produto encontrado
               </p>
@@ -412,12 +407,12 @@ export default function VitrinePage({ onBackToExplore, onOpenPlans }) {
                 return (
                   <article
                     key={product.id}
-                    className="group relative rounded-[12px] border border-[#E5E0D6] bg-[#FFFFFF] p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#D1C9BC] hover:shadow-md"
+                    className="group relative pet-card pet-card-hover p-5 flex flex-col justify-between"
                   >
                     <div>
                       {/* Image Box */}
-                      <div className="relative h-[168px] rounded-[8px] bg-[#FAF7F2] border border-[#E5E0D6]/70 flex items-center justify-center overflow-hidden">
-                        <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 bg-[#FFFFFF] border border-[#E5E0D6] text-[#4B5550]">
+                      <div className="relative h-[172px] rounded-[14px] pet-surface-soft border border-[#E5E0D6]/70 flex items-center justify-center overflow-hidden">
+                        <span className="pet-badge absolute top-2.5 left-2.5 px-2.5 py-1 text-[11px] font-bold inline-flex items-center gap-1">
                           {product.badge}
                         </span>
 

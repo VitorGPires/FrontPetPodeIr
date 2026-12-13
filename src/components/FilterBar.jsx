@@ -48,21 +48,17 @@ export default function FilterBar({
                   type="button"
                   onClick={() => onToggleFilter(filter.id)}
                   aria-pressed={isActive}
-                  className={`h-10 px-2.5 rounded-[8px] border text-[14px] font-medium inline-flex items-center gap-1.5 shrink-0 transition-all duration-200 active:scale-[0.98] cursor-pointer ${
-                    isEmergency
-                      ? isActive
-                        ? 'bg-[#B42318] border-[#B42318] text-[#FFFFFF]'
-                        : 'bg-[#FEF3F2] border-[#FECDCA] text-[#B42318] hover:border-[#B42318]'
-                      : isActive
-                      ? 'bg-[#172B24] border-[#172B24] text-[#FFFFFF]'
-                      : 'bg-[#FFFFFF] border-[#E5E0D6] text-[#172B24] hover:border-[#172B24]'
+                  className={`pet-focus-ring h-11 px-3.5 rounded-[12px] border text-[14px] inline-flex items-center gap-2 shrink-0 transition-all duration-200 active:scale-[0.98] cursor-pointer ${
+                    isActive
+                      ? 'bg-[#FFF0E5] border-[#BF4616] text-[#BF4616] font-semibold shadow-xs'
+                      : 'bg-[#FAF8F5] border-[#E5E0D6] text-[#172B24] font-medium hover:border-[#BF4616] hover:text-[#BF4616]'
                   }`}
                 >
                   {isEmergency && !isActive && (
-                    <span className="w-2 h-2 rounded-full bg-[#B42318] animate-pulse shrink-0" />
+                    <span className="w-2 h-2 rounded-full bg-[#BF4616] animate-pulse shrink-0" />
                   )}
-                  <Icon className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-                  <span className={isEmergency ? 'font-semibold' : ''}>{filter.label}</span>
+                  <Icon className="w-4 h-4 shrink-0" strokeWidth={1.8} />
+                  <span>{filter.label}</span>
                 </button>
               );
             })}

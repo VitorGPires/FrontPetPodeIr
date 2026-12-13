@@ -179,7 +179,7 @@ export default function SearchBar({
       <div className="max-w-[1280px] mx-auto px-4 md:px-8">
         <form
           onSubmit={handleSubmit}
-          className="bg-[#FFFFFF] border border-[#E5E0D6] rounded-[8px] overflow-visible"
+          className="pet-card overflow-visible"
         >
           {/* Top Mode Tabs */}
           <div className="px-4 md:px-6 border-b border-[#E5E0D6] flex items-center gap-6">
@@ -198,7 +198,7 @@ export default function SearchBar({
               <PawPrint className="w-4 h-4 shrink-0" strokeWidth={1.75} />
               <span>Para onde você vai?</span>
               <span
-                className={`absolute bottom-0 left-0 right-0 h-[2px] bg-[#172B24] transition-transform duration-200 origin-left ${
+                className={`absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#BF4616] rounded-full transition-transform duration-200 origin-left ${
                   searchMode === 'location' ? 'scale-x-100' : 'scale-x-0'
                 }`}
               />
@@ -216,7 +216,7 @@ export default function SearchBar({
               <Search className="w-4 h-4 shrink-0" strokeWidth={1.75} />
               <span>Buscar por nome</span>
               <span
-                className={`absolute bottom-0 left-0 right-0 h-[2px] bg-[#172B24] transition-transform duration-200 origin-left ${
+                className={`absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#BF4616] rounded-full transition-transform duration-200 origin-left ${
                   searchMode === 'name' ? 'scale-x-100' : 'scale-x-0'
                 }`}
               />
@@ -329,7 +329,7 @@ export default function SearchBar({
                 {/* SINGLE PRIMARY ACTION BUTTON ON THE SCREEN */}
                 <button
                   type="submit"
-                  className="h-12 px-6 rounded-[8px] bg-[#D9531E] hover:bg-[#BF4616] active:scale-[0.98] text-[#FFFFFF] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="pet-focus-ring h-12 px-6 rounded-[12px] bg-[#BF4616] hover:bg-[#A63A10] active:scale-[0.98] text-[#FFFFFF] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <Search className="w-4 h-4 shrink-0" strokeWidth={1.75} />
                   <span>{searchMode === 'location' ? 'Buscar ao redor' : 'Buscar local'}</span>
@@ -387,7 +387,7 @@ export default function SearchBar({
                   {/* Sliding active background pill + illustrated dog + floating km speech bubble */}
                   <div className="absolute inset-1 pointer-events-none">
                     <div
-                      className="relative h-full w-1/5 rounded-[6px] bg-[#172B24] will-change-transform"
+                      className="relative h-full w-1/5 rounded-[8px] bg-[#BF4616] will-change-transform"
                       style={{
                         transform: `translate3d(${Math.max(0, DISTANCES.indexOf(radiusKm)) * 100}%, 0, 0)`,
                         transition: `transform ${runDurationMs}ms cubic-bezier(0.22, 1, 0.36, 1)`,

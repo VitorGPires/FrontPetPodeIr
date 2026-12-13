@@ -49,6 +49,44 @@ export default function App() {
   const [mobileView, setMobileView] = useState('list');
   const [viewState, setViewState] = useState('default');
   const [registerOpen, setRegisterOpen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authInitialMode, setAuthInitialMode] = useState('login');
+  const [authModeSeq, setAuthModeSeq] = useState(0);
+  const [pendingIntent, setPendingIntent] = useState(null); // null | 'register-place'
+  const [returnPage, setReturnPage] = useState('explore');
+
+  const handleOpenRegisterPlace = () => {
+    if (isAuthenticated) {
+      setRegisterOpen(true);
+      return;
+    }
+    if (currentPage !== 'login') setReturnPage(currentPage);
+    setPendingIntent('register-place');
+    setAuthInitialMode('register');
+    setAuthModeSeq((n) => n + 1);
+    setCurrentPage('login');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenLogin = () => {
+    if (currentPage !== 'login') setReturnPage(currentPage);
+    setPendingIntent(null);
+    setAuthInitialMode('login');
+    setAuthModeSeq((n) => n + 1);
+    setCurrentPage('login');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleAuthComplete = () => {
+    const hadRegisterIntent = pendingIntent === 'register-place';
+    setIsAuthenticated(true);
+    setPendingIntent(null);
+    setCurrentPage(returnPage || 'explore');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (hadRegisterIntent) {
+      setRegisterOpen(true);
+    }
+  };
 
   const handleToggleFilter = (filterId) => {
     setViewState('default');
@@ -146,11 +184,13 @@ export default function App() {
       <SiteBackground />
       <Header
         currentPage={currentPage}
+        authMode={authInitialMode}
         onNavigate={(page) => {
           setCurrentPage(page);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
-        onOpenRegisterModal={() => setRegisterOpen(true)}
+        onOpenRegisterModal={handleOpenRegisterPlace}
+        onOpenLogin={handleOpenLogin}
       />
 
       <main className="relative z-10 flex-1">
@@ -185,8 +225,13 @@ export default function App() {
           />
         ) : currentPage === 'login' ? (
           <LoginPage
+            initialMode={authInitialMode}
+            requestedMode={authInitialMode}
+            requestedModeSeq={authModeSeq}
+            onModeChange={setAuthInitialMode}
+            onAuthComplete={handleAuthComplete}
             onBackToExplore={() => {
-              setCurrentPage('explore');
+              setCurrentPage(returnPage || 'explore');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />

@@ -229,7 +229,7 @@ export default function PlansPage({ onBackToExplore }) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
               {/* Grátis */}
-              <div className="rounded-[8px] bg-[#FFFFFF] border border-[#E5E0D6] p-6 flex flex-col justify-between transition-all duration-200 hover:border-[#172B24]">
+              <div className="pet-card pet-card-hover p-6 flex flex-col justify-between">
                 <div>
                   <h3 className="font-heading text-[20px] font-bold text-[#172B24]">
                     Grátis — R$ 0
@@ -257,14 +257,14 @@ export default function PlansPage({ onBackToExplore }) {
                 <button
                   type="button"
                   onClick={() => openPlanModal('Plano Grátis (Lugares)', 'R$ 0')}
-                  className="mt-6 w-full h-11 rounded-[8px] border border-[#172B24] bg-[#FFFFFF] hover:bg-[#F3EFE7] text-[14px] font-semibold text-[#172B24] transition-colors cursor-pointer"
+                  className="pet-focus-ring mt-6 w-full h-11 rounded-[12px] border border-[#BF4616]/45 bg-[#FFF0E5] hover:bg-[#BF4616] text-[14px] font-semibold text-[#BF4616] hover:text-[#FFFFFF] transition-colors duration-200 cursor-pointer"
                 >
                   Começar grátis
                 </button>
               </div>
 
               {/* Destaque (Mais escolhido + Sitting Dog peeking on top-right) */}
-              <div className="relative rounded-[8px] bg-[#FFF9F5] border-2 border-[#D9531E] p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5">
+              <div className="relative pet-card pet-card-active pet-card-hover p-6 flex flex-col justify-between">
                 {/* Peeking puppy resting paws flush on top-right border with smooth CSS-animated tail */}
                 <div
                   className="hidden sm:block absolute -top-[69px] right-5 w-[74px] h-[80px] pointer-events-none select-none"
@@ -287,7 +287,7 @@ export default function PlansPage({ onBackToExplore }) {
                 </div>
 
                 <div>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#172B24] text-[#FFFFFF] text-[14px] font-semibold leading-none">
+                  <span className="pet-badge inline-flex items-center gap-1.5 px-3 py-1 text-[13px] font-bold leading-none">
                     <PawPrint className="w-3.5 h-3.5" strokeWidth={2} />
                     Mais escolhido
                   </span>
@@ -322,7 +322,7 @@ export default function PlansPage({ onBackToExplore }) {
                 <button
                   type="button"
                   onClick={() => openPlanModal('Plano Destaque (Lugares)', 'R$ 49,90/mês')}
-                  className="mt-6 w-full h-11 rounded-[8px] bg-[#D9531E] hover:bg-[#BF4616] active:scale-[0.99] text-[#FFFFFF] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="pet-focus-ring mt-6 w-full h-11 rounded-[12px] bg-[#BF4616] hover:bg-[#A63A10] active:scale-[0.99] text-[#FFFFFF] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <PawPrint className="w-4 h-4" strokeWidth={1.75} />
                   Assinar Destaque
@@ -346,7 +346,7 @@ export default function PlansPage({ onBackToExplore }) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
               {/* Clínicas e Farmácias */}
-              <div className="rounded-[8px] bg-[#FFFFFF] border border-[#E5E0D6] p-6 flex flex-col justify-between transition-all duration-200 hover:border-[#172B24]">
+              <div className="pet-card pet-card-hover p-6 flex flex-col justify-between">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="px-2.5 py-1 rounded-[6px] bg-[#F3EFE7] text-[#172B24] text-[13px] font-semibold">
@@ -381,14 +381,14 @@ export default function PlansPage({ onBackToExplore }) {
                 <button
                   type="button"
                   onClick={() => openPlanModal('Veterinárias, clínicas e farmácias', 'R$ 49,90/mês')}
-                  className="mt-6 w-full h-11 rounded-[8px] bg-[#172B24] hover:bg-[#233E34] text-[#FFFFFF] text-[14px] font-semibold transition-colors cursor-pointer"
+                  className="pet-focus-ring mt-6 w-full h-11 rounded-[12px] bg-[#BF4616] hover:bg-[#A63A10] text-[#FFFFFF] text-[14px] font-semibold transition-colors cursor-pointer"
                 >
                   Cadastrar clínica
                 </button>
               </div>
 
               {/* Médicos veterinários */}
-              <div className="rounded-[8px] bg-[#FFFFFF] border border-[#E5E0D6] p-6 flex flex-col justify-between transition-all duration-200 hover:border-[#172B24]">
+              <div className="pet-card pet-card-hover p-6 flex flex-col justify-between">
                 <div>
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] bg-[#E6F2EB] text-[#172B24] text-[13px] font-semibold">
                     <Check className="w-3.5 h-3.5 text-[#2E7D5B]" strokeWidth={2.25} />
@@ -445,7 +445,7 @@ export default function PlansPage({ onBackToExplore }) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
               {/* Vendedor particular */}
-              <div className="rounded-[8px] bg-[#FFFFFF] border border-[#E5E0D6] p-6 flex flex-col justify-between transition-all duration-200 hover:border-[#172B24]">
+              <div className="pet-card pet-card-hover p-6 flex flex-col justify-between">
                 <div>
                   <span className="px-2.5 py-1 rounded-[6px] bg-[#FBE5D8] text-[#172B24] text-[13px] font-semibold">
                     Pessoa física
@@ -470,14 +470,14 @@ export default function PlansPage({ onBackToExplore }) {
                 <button
                   type="button"
                   onClick={() => openPlanModal('Vendedor particular (Vitrine)', 'Grátis (até 2 produtos)')}
-                  className="mt-6 w-full h-11 rounded-[8px] border border-[#172B24] bg-[#FFFFFF] hover:bg-[#F3EFE7] text-[14px] font-semibold text-[#172B24] transition-colors cursor-pointer"
+                  className="pet-focus-ring mt-6 w-full h-11 rounded-[12px] border border-[#BF4616]/45 bg-[#FFF0E5] hover:bg-[#BF4616] text-[14px] font-semibold text-[#BF4616] hover:text-[#FFFFFF] transition-colors duration-200 cursor-pointer"
                 >
                   Anunciar grátis
                 </button>
               </div>
 
               {/* Plano Loja with Interactive Product Simulator */}
-              <div className="rounded-[8px] bg-[#FFFFFF] border border-[#E5E0D6] p-6 flex flex-col justify-between transition-all duration-200 hover:border-[#172B24]">
+              <div className="pet-card pet-card-hover p-6 flex flex-col justify-between">
                 <div>
                   <span className="px-2.5 py-1 rounded-[6px] bg-[#FBE5D8] text-[#172B24] text-[13px] font-semibold">
                     Pet shops, clínicas e lojas
@@ -538,7 +538,7 @@ export default function PlansPage({ onBackToExplore }) {
                       `R$ ${storePrice},00/mês`
                     )
                   }
-                  className="mt-6 w-full h-11 rounded-[8px] bg-[#172B24] hover:bg-[#233E34] text-[#FFFFFF] text-[14px] font-semibold transition-colors cursor-pointer"
+                  className="pet-focus-ring mt-6 w-full h-11 rounded-[12px] bg-[#BF4616] hover:bg-[#A63A10] text-[#FFFFFF] text-[14px] font-semibold transition-colors cursor-pointer"
                 >
                   Assinar Plano Loja
                 </button>
@@ -549,7 +549,7 @@ export default function PlansPage({ onBackToExplore }) {
 
         {/* Como funciona — 5-Step Horizontal Flow */}
         <RevealOnScroll delay={100} className="mt-12">
-          <div className="rounded-[12px] bg-[#FFFFFF] border border-[#E5E0D6] p-6 md:p-7">
+          <div className="pet-card p-6 md:p-7">
             <h2 className="font-heading text-[22px] font-bold text-[#172B24]">
               Como funciona
             </h2>
@@ -560,7 +560,7 @@ export default function PlansPage({ onBackToExplore }) {
             <div className="flex flex-col lg:flex-row items-stretch gap-4 lg:gap-0">
               {HOW_IT_WORKS.map((step, idx) => (
                 <div key={step.num} className="flex-1 flex items-center">
-                  <div className="group relative w-full h-full rounded-[12px] bg-[#FFFFFF] border border-[#E5E0D6] px-4 pt-6 pb-5 flex flex-col items-center text-center transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9531E]/55 hover:shadow-md">
+                  <div className="group relative w-full h-full pet-card pet-card-hover px-4 pt-6 pb-5 flex flex-col items-center text-center">
                     {/* Top Pill Badge */}
                     <span
                       className={`absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide shadow-xs transition-transform duration-300 group-hover:scale-110 ${step.badgeBg}`}

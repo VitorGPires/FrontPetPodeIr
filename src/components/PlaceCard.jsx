@@ -77,18 +77,16 @@ export default function PlaceCard({
   return (
     <article
       onClick={() => onSelect(place.id)}
-      className={`rounded-[8px] border p-4 transition-colors cursor-pointer ${
-        isSelected
-          ? 'bg-[#FFFFFF] border-[#172B24]'
-          : 'bg-[#FFFFFF] border-[#E5E0D6] hover:border-[#D1C9BC]'
+      className={`pet-card pet-card-hover p-5 cursor-pointer ${
+        isSelected ? 'pet-card-active' : ''
       }`}
     >
-      <div className="flex flex-col sm:flex-row gap-4">
+      <div className="flex flex-col sm:flex-row gap-5">
         {/* User-Controlled Animated Image Carousel Frame */}
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative rounded-[8px] overflow-hidden border border-[#E5E0D6] bg-[#F3EFE7] shrink-0 group w-full sm:w-[196px] h-[180px] sm:h-[164px]"
+          className="relative rounded-[14px] overflow-hidden border border-[#E5E0D6] pet-surface-soft shrink-0 group w-full sm:w-[204px] h-[188px] sm:h-[172px]"
         >
           {/* Sliding Track — animates only when user clicks/swipes */}
           <div
@@ -202,9 +200,9 @@ export default function PlaceCard({
                 return (
                   <span
                     key={rule.text}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[#F3EFE7] text-[#172B24] text-[14px] font-medium"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full pet-surface-soft text-[#172B24] text-[13.5px] font-medium"
                   >
-                    <RuleIcon className="w-4 h-4 text-[#4B5550] shrink-0" strokeWidth={1.75} />
+                    <RuleIcon className="w-3.5 h-3.5 text-[#4B5550] shrink-0" strokeWidth={1.8} />
                     <span>{rule.text}</span>
                   </span>
                 );
@@ -225,11 +223,7 @@ export default function PlaceCard({
                   e.stopPropagation();
                   onOpenDetails(place);
                 }}
-                className={`h-10 px-4 rounded-[8px] border text-[14px] font-semibold transition-colors cursor-pointer ${
-                  place.category === 'veterinaria'
-                    ? 'border-[#FECDCA] bg-[#FEF3F2] hover:border-[#B42318] text-[#B42318]'
-                    : 'border-[#E5E0D6] bg-[#FFFFFF] hover:bg-[#F3EFE7] text-[#172B24]'
-                }`}
+                className="pet-focus-ring h-11 px-4 rounded-[12px] bg-[#BF4616] hover:bg-[#A63A10] active:scale-[0.99] text-[#FFFFFF] text-[14px] font-semibold transition-all duration-200 cursor-pointer"
               >
                 Ver mais informações
               </button>

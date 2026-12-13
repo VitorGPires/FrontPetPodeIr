@@ -17,6 +17,89 @@
   --color-danger: #B42318;
 }
 
+/* =========================================================
+   PetPodeIr — Tokens Oficiais de Card (Ref: Card de Login)
+   ========================================================= */
+:root {
+  --pet-card-bg: #FAF8F5;
+  --pet-card-bg-soft: #F5EFE6;
+  --pet-card-border: #E5E0D6;
+  --pet-card-border-hover: #D4C8B8;
+  --pet-orange: #BF4616;
+  --pet-orange-hover: #A63A10;
+  --pet-orange-soft: #FFF0E5;
+  --pet-orange-border: #E69A72;
+  --pet-radius-card: 20px;
+  --pet-radius-media: 14px;
+  --pet-radius-control: 12px;
+  --pet-card-pad: 1.5rem;
+  --pet-shadow-card: 0 10px 28px -12px rgba(23, 43, 36, 0.12), 0 2px 8px -2px rgba(130, 92, 52, 0.06);
+  --pet-shadow-card-hover: 0 16px 36px -12px rgba(23, 43, 36, 0.17), 0 4px 12px -2px rgba(191, 70, 22, 0.09);
+}
+
+html.dark {
+  --pet-card-bg: #18221E;
+  --pet-card-bg-soft: #202D28;
+  --pet-card-border: #2B3B35;
+  --pet-card-border-hover: #3D524A;
+  --pet-orange: #F38A5C;
+  --pet-orange-hover: #D9531E;
+  --pet-orange-soft: #302018;
+  --pet-orange-border: #7E4126;
+  --pet-shadow-card: 0 12px 30px -12px rgba(0, 0, 0, 0.48), 0 2px 8px -2px rgba(0, 0, 0, 0.28);
+  --pet-shadow-card-hover: 0 18px 38px -12px rgba(0, 0, 0, 0.62), 0 4px 14px -2px rgba(243, 138, 92, 0.12);
+}
+
+.pet-card {
+  background-color: var(--pet-card-bg);
+  border: 1px solid var(--pet-card-border);
+  border-radius: var(--pet-radius-card);
+  box-shadow: var(--pet-shadow-card);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.pet-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--pet-card-border-hover);
+  box-shadow: var(--pet-shadow-card-hover);
+}
+
+.pet-card-active {
+  background-color: var(--pet-orange-soft);
+  border-color: var(--pet-orange);
+  box-shadow: 0 0 0 2px rgba(191, 70, 22, 0.18), var(--pet-shadow-card);
+}
+
+.pet-card-active:hover {
+  border-color: var(--pet-orange);
+}
+
+.pet-surface-soft {
+  background-color: var(--pet-card-bg-soft);
+}
+
+.pet-badge {
+  background-color: var(--pet-orange-soft);
+  color: var(--pet-orange);
+  border-radius: 9999px;
+}
+
+.pet-focus-ring:focus-visible {
+  outline: 2px solid var(--pet-orange);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-card,
+  .pet-card-hover:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 @layer base {
 
   html,
@@ -510,6 +593,192 @@ html.dark .bg-\[\#EFECE4\] {
 html.dark .bg-\[\#FFF9F5\] {
   background-color: #241A15;
 }
+
+html.dark .bg-\[\#FFF0E5\] {
+  background-color: #302018;
+}
+
+html.dark .text-\[\#BF4616\] {
+  color: #F38A5C;
+}
+
+/* Navbar flutuante em vidro creme (Dia / Noite) */
+.nav-pill {
+  background-color: rgba(250, 248, 245, 0.86);
+  border-color: rgba(229, 221, 208, 0.9);
+  box-shadow: 0 6px 24px -10px rgba(23, 43, 36, 0.1);
+}
+
+.nav-pill-scrolled {
+  background-color: rgba(250, 248, 245, 0.94);
+  border-color: rgba(215, 205, 190, 0.95);
+  box-shadow: 0 12px 30px -10px rgba(23, 43, 36, 0.16);
+}
+
+html.dark .nav-pill {
+  background-color: rgba(24, 34, 30, 0.86);
+  border-color: rgba(48, 66, 59, 0.9);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .nav-pill-scrolled {
+  background-color: rgba(24, 34, 30, 0.95);
+  border-color: rgba(62, 84, 75, 0.95);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Deixa o alternador cachorro/gato discreto na navbar (sem caixa/sombra no hover) */
+.nav-toggle-subtle button,
+.nav-toggle-subtle button:hover {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Botão principal "Cadastrar meu lugar" — tokens existentes + formato pílula + trilha de 3 patinhas no hover */
+.pet-btn-cta {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: var(--color-accent-hover);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px -6px rgba(191, 70, 22, 0.36);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease;
+}
+
+.pet-btn-cta:hover {
+  transform: translateY(-1.5px);
+  background-color: var(--color-accent);
+  box-shadow: 0 10px 22px -6px rgba(191, 70, 22, 0.46);
+}
+
+.pet-btn-cta:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 4px 12px -4px rgba(191, 70, 22, 0.34);
+}
+
+html.dark .pet-btn-cta {
+  background-color: var(--color-accent);
+  box-shadow: 0 8px 20px -6px rgba(217, 83, 30, 0.42);
+}
+
+html.dark .pet-btn-cta:hover {
+  background-color: #E35F2B;
+  box-shadow: 0 12px 26px -6px rgba(217, 83, 30, 0.56);
+}
+
+@keyframes pet-cta-paw-step {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) rotate(var(--paw-rot, 12deg));
+  }
+  45% {
+    opacity: 0.32;
+    transform: scale(1) rotate(var(--paw-rot, 12deg));
+  }
+  100% {
+    opacity: 0.22;
+    transform: scale(0.95) rotate(var(--paw-rot, 12deg));
+  }
+}
+
+.pet-btn-cta .cta-paw {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pet-btn-cta:hover .cta-paw-1 {
+  animation: pet-cta-paw-step 300ms cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards;
+}
+
+.pet-btn-cta:hover .cta-paw-2 {
+  animation: pet-cta-paw-step 300ms cubic-bezier(0.22, 1, 0.36, 1) 90ms forwards;
+}
+
+.pet-btn-cta:hover .cta-paw-3 {
+  animation: pet-cta-paw-step 300ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-btn-cta,
+  .pet-btn-cta:hover,
+  .pet-btn-cta:active {
+    transform: none !important;
+    transition: background-color 150ms ease !important;
+  }
+
+  .pet-btn-cta:hover .cta-paw {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+html.dark .hover\:bg-\[\#FFF0E5\]:hover {
+  background-color: #302018;
+}
+
+/* Decorações e trilha de patinhas do Login (visíveis no claro e no escuro) */
+.login-deco-trail { fill: #C9A989; transition: fill 260ms ease; }
+.login-deco-accent { fill: #D98566; transition: fill 260ms ease; }
+.login-deco-bone { fill: #FFFDF8; stroke: #CEB497; transition: fill 260ms ease, stroke 260ms ease; }
+.login-deco-yarn { stroke: #CFA982; transition: stroke 260ms ease; }
+.login-deco-yarn-fill { fill: #F6E6D0; transition: fill 260ms ease; }
+.login-deco-sparkle { fill: #E6A954; transition: fill 260ms ease; }
+
+html.dark .login-deco-trail { fill: #4F6B5E; }
+html.dark .login-deco-accent { fill: #B3674B; }
+html.dark .login-deco-bone { fill: #1D2B25; stroke: #637D70; }
+html.dark .login-deco-yarn { stroke: #9E7B58; }
+html.dark .login-deco-yarn-fill { fill: #242E28; }
+html.dark .login-deco-sparkle { fill: #D99B43; }
+
+html.dark .bg-\[\#FAF8F5\]\/92 {
+  background-color: rgba(24, 34, 30, 0.92);
+}
+
+/* Login Background — Light & Dark (Modo Noite) */
+.login-bg-canvas {
+  background-color: #FDFBF5;
+  transition: background-color 260ms ease;
+}
+.login-bg-rect { fill: #FDFBF5; transition: fill 260ms ease; }
+.login-bg-blob-warm { fill: #F5E6D3; opacity: 0.88; transition: fill 260ms ease, opacity 260ms ease; }
+.login-bg-blob-peach { fill: #F7CBB0; opacity: 0.82; transition: fill 260ms ease, opacity 260ms ease; }
+.login-bg-blob-coral { fill: #F6C8B8; opacity: 0.78; transition: fill 260ms ease, opacity 260ms ease; }
+.login-bg-line-sage { stroke: #9BB09D; transition: stroke 260ms ease; }
+.login-bg-line-terra { stroke: #D78E75; transition: stroke 260ms ease; }
+.login-bg-line-warm { stroke: #E3B391; transition: stroke 260ms ease; }
+.login-bg-dot-warm { fill: #E6D2B5; transition: fill 260ms ease; }
+.login-bg-leaf { fill: #9EB39C; transition: fill 260ms ease; }
+.login-bg-leaf-stem { stroke: #89A087; transition: stroke 260ms ease; }
+.login-bg-heart-soft { fill: #F4C2B6; opacity: 0.88; transition: fill 260ms ease, opacity 260ms ease; }
+.login-bg-paw-warm { fill: #E1C09E; opacity: 0.9; transition: fill 260ms ease, opacity 260ms ease; }
+.login-bg-paw-terra { fill: #DB8A6E; opacity: 0.9; transition: fill 260ms ease, opacity 260ms ease; }
+.login-bg-bone { fill: #FFFDF8; stroke: #DBC6AD; transition: fill 260ms ease, stroke 260ms ease; }
+.login-bg-yarn { stroke: #D9BC9D; transition: stroke 260ms ease; }
+.login-bg-yarn-fill { fill: #F8EBD8; transition: fill 260ms ease; }
+.login-bg-sparkle { fill: #F0B96B; transition: fill 260ms ease; }
+
+html.dark .login-bg-canvas { background-color: #0F1613; }
+html.dark .login-bg-rect { fill: #0F1613; }
+html.dark .login-bg-blob-warm { fill: #19241F; opacity: 0.95; }
+html.dark .login-bg-blob-peach { fill: #261E19; opacity: 0.92; }
+html.dark .login-bg-blob-coral { fill: #291D1A; opacity: 0.9; }
+html.dark .login-bg-line-sage { stroke: #2F463B; }
+html.dark .login-bg-line-terra { stroke: #633D31; }
+html.dark .login-bg-line-warm { stroke: #4D3B2D; }
+html.dark .login-bg-dot-warm { fill: #3A3229; }
+html.dark .login-bg-leaf { fill: #2A4035; }
+html.dark .login-bg-leaf-stem { stroke: #385546; }
+html.dark .login-bg-heart-soft { fill: #5E362F; opacity: 0.85; }
+html.dark .login-bg-paw-warm { fill: #3D3329; opacity: 0.9; }
+html.dark .login-bg-paw-terra { fill: #693E31; opacity: 0.85; }
+html.dark .login-bg-bone { fill: #16201C; stroke: #3D362D; }
+html.dark .login-bg-yarn { stroke: #4D4032; }
+html.dark .login-bg-yarn-fill { fill: #1C2621; }
+html.dark .login-bg-sparkle { fill: #8C6A36; }
 
 /* Elevated Dark Buttons / Active Pills */
 html.dark .bg-\[\#172B24\] {

@@ -497,33 +497,28 @@ export default function VetsPage({ onBackToExplore, onOpenPlans }) {
                   key={card.id}
                   type="button"
                   onClick={() => setSpecialtyFilter(card.id)}
-                  className={`group rounded-[12px] border p-3.5 text-left transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md active:scale-[0.98] cursor-pointer flex items-center gap-3.5 ${
-                    isSelected ? card.activeBg : card.bg
+                  aria-pressed={isSelected}
+                  className={`group pet-card pet-card-hover pet-focus-ring min-h-[44px] p-3.5 text-left cursor-pointer flex items-center gap-3.5 ${
+                    isSelected ? 'pet-card-active' : ''
                   }`}
                 >
-                  <div className="w-14 h-14 flex items-center justify-center shrink-0 transition-transform duration-300 ease-out group-hover:scale-115 group-hover:-rotate-6">
+                  <div className="w-14 h-14 rounded-[14px] pet-surface-soft flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-[1.06] motion-reduce:transition-none">
                     <img
                       src={card.icon}
                       alt=""
-                      className={`w-full h-full object-contain scale-110 drop-shadow-xs transition-transform duration-300 ${
-                        isSelected ? 'scale-115' : ''
-                      }`}
+                      className="w-full h-full object-contain scale-105 drop-shadow-xs"
                       loading="lazy"
                     />
                   </div>
                   <div className="min-w-0">
                     <p
-                      className={`text-[14px] font-bold leading-snug ${
-                        isSelected && card.id === 'all' ? 'text-[#FFFFFF]' : 'text-[#172B24]'
+                      className={`font-heading text-[15px] font-bold leading-snug ${
+                        isSelected ? 'text-[#BF4616]' : 'text-[#172B24]'
                       }`}
                     >
                       {card.label}
                     </p>
-                    <p
-                      className={`text-[12px] mt-0.5 ${
-                        isSelected && card.id === 'all' ? 'text-[#E5E0D6]' : 'text-[#66706B]'
-                      }`}
-                    >
+                    <p className="text-[13px] mt-0.5 text-[#4B5550]">
                       {card.sub}
                     </p>
                   </div>
@@ -536,7 +531,7 @@ export default function VetsPage({ onBackToExplore, onOpenPlans }) {
         {/* Vets Grid */}
         <RevealOnScroll delay={100} className="mt-7">
           {filteredVets.length === 0 ? (
-            <div className="rounded-[12px] bg-[#FFFFFF] border border-[#E5E0D6] p-10 text-center">
+            <div className="pet-card p-10 text-center">
               <p className="font-heading text-[20px] font-bold text-[#172B24]">
                 Nenhum profissional encontrado
               </p>
@@ -561,7 +556,7 @@ export default function VetsPage({ onBackToExplore, onOpenPlans }) {
                 <article
                   key={vet.id}
                   onClick={() => setSelectedVet(vet)}
-                  className="group rounded-[12px] bg-[#FFFFFF] border border-[#E5E0D6] overflow-hidden flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D1C9BC] hover:shadow-md cursor-pointer"
+                  className="group pet-card pet-card-hover overflow-hidden flex flex-col justify-between cursor-pointer"
                 >
                   <div>
                     {/* Pastel Top Banner with Watermark */}
@@ -595,7 +590,7 @@ export default function VetsPage({ onBackToExplore, onOpenPlans }) {
                       </div>
 
                       {/* Where they work */}
-                      <div className="mt-4 rounded-[8px] bg-[#FAF7F2] border border-[#E5E0D6]/80 p-3">
+                      <div className="mt-4 rounded-[12px] pet-surface-soft border border-[#E5E0D6]/80 p-3.5">
                         <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#66706B] inline-flex items-center gap-1">
                           <MapPin className="w-3 h-3" />
                           Onde atende
