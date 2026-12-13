@@ -22,7 +22,7 @@ export default function LoginDecorations() {
 
   return (
     <div
-      className="pointer-events-none select-none fixed inset-0 z-0 overflow-hidden"
+      className="pointer-events-none select-none absolute inset-0 z-0 overflow-hidden"
       aria-hidden="true"
     >
       {/* Brilho quente suave atrás do card central */}

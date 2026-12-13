@@ -24,15 +24,18 @@ Lista de profissionais com CRMV, especialidade, clínicas onde atendem e contato
 
 ![Tela de Médicos Veterinários](docs/screenshots/vets.png)
 
-### Login de parceiros
-Acesso para lugares, clínicas e lojas com mascote interativo que acompanha o cursor, cobre os olhos ao digitar a senha e espia quando você clica para revelar.
+### Login e cadastro com mascotes animados
+Acesso para tutores e parceiros com transição animada entre Login (cachorrinho caramelo) e Cadastro (gatinho laranja), acompanhando o cursor, cobrindo os olhos na senha, espiando ao revelar e reagindo a erros e sucesso.
 
 ![Tela de Login](docs/screenshots/login.png)
+
+![Tela de Cadastro](docs/screenshots/register.png)
 
 ## Stack
 
 - React 19 + Vite 8
 - Tailwind CSS v4
+- Motion (`motion/react`)
 - Lucide React
 - Tipografia: Fraunces e Figtree
 

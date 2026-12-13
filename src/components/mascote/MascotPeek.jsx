@@ -61,6 +61,7 @@ export default function MascotPeek({
   species = 'cat',
   state = 'idle',
   hiddenBehindCard = false,
+  followCursor = true,
   typingProgress = 0,
   typingTick = 0,
   lookAt = null,
@@ -228,7 +229,7 @@ export default function MascotPeek({
   }, [state, hiddenBehindCard, reduced, retrigger]);
 
   useEffect(() => {
-    if (reduced) return undefined;
+    if (reduced || !followCursor) return undefined;
     const rev = { repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' };
     const ctrls = [
       animate(mv.breath, [0, 1], { ...rev, duration: 2.1 }),
@@ -252,7 +253,7 @@ export default function MascotPeek({
   }, [reduced, mv]);
 
   useEffect(() => {
-    if (reduced) return undefined;
+    if (reduced || !followCursor) return undefined;
     const onMove = (ev) => {
       live.current.pointer = { x: ev.clientX, y: ev.clientY };
       if (live.current.state !== 'idle' || !svgRef.current) return;

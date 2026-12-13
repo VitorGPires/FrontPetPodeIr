@@ -36,10 +36,10 @@ export default function Header({
       <div className="max-w-[1280px] mx-auto pointer-events-auto">
         {/* Pílula flutuante em vidro creme */}
         <div
-          className={`nav-pill rounded-[22px] border backdrop-blur-md transition-all duration-200 motion-reduce:transition-none flex items-center justify-between gap-3 ${
+          className={`nav-pill rounded-[22px] border backdrop-blur-md transition-all duration-200 motion-reduce:transition-none flex items-center justify-between gap-2 sm:gap-3 ${
             scrolled
-              ? 'nav-pill-scrolled h-[60px] px-4 md:px-6'
-              : 'h-[68px] px-4 sm:px-5 md:px-7'
+              ? 'nav-pill-scrolled h-[60px] px-3 sm:px-4 md:px-6'
+              : 'h-[68px] px-3 sm:px-5 md:px-7'
           }`}
         >
           {/* Esquerda: Logo PetPodeIr */}
@@ -152,7 +152,7 @@ export default function Header({
                 onOpenRegisterModal?.();
               }}
               aria-current={currentPage === 'login' && authMode === 'register' ? 'page' : undefined}
-              className={`pet-btn-cta inline-flex items-center justify-center gap-2 min-h-[44px] h-11 px-4 sm:px-5 font-sans text-[14px] sm:text-[15px] font-semibold cursor-pointer whitespace-nowrap ${FOCUS_RING} ${
+              className={`pet-btn-cta inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] h-11 px-3 sm:px-5 font-sans text-[13px] sm:text-[15px] font-semibold cursor-pointer whitespace-nowrap ${FOCUS_RING} ${
                 currentPage === 'login' && authMode === 'register'
                   ? 'ring-2 ring-[#BF4616]/45 ring-offset-2 ring-offset-[#FAF8F5] dark:ring-offset-[#18221E]'
                   : ''

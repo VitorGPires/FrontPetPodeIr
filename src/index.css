@@ -715,6 +715,38 @@ html.dark .pet-btn-cta:hover {
   }
 }
 
+/* Footer orgânico — chão da cena (Dia / Noite) */
+.footer-ground {
+  background-color: #F2EAE0;
+  transition: background-color 260ms ease;
+}
+
+.footer-wave-fill {
+  fill: #F2EAE0;
+  transition: fill 260ms ease;
+}
+
+.footer-paw-trail {
+  fill: #D5C0A7;
+  transition: fill 260ms ease;
+}
+
+.footer-cta-card-radius {
+  border-radius: var(--pet-radius-control);
+}
+
+html.dark .footer-ground {
+  background-color: #141E1A;
+}
+
+html.dark .footer-wave-fill {
+  fill: #141E1A;
+}
+
+html.dark .footer-paw-trail {
+  fill: #2A3C34;
+}
+
 html.dark .hover\:bg-\[\#FFF0E5\]:hover {
   background-color: #302018;
 }

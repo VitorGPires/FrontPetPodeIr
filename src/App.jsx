@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
-import { List, Map as MapIcon, PawPrint } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { List, Map as MapIcon } from 'lucide-react';
 import CategoryStrip from './components/CategoryStrip';
 import FilterBar from './components/FilterBar';
+import Footer from './components/Footer';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import InteractiveMap from './components/InteractiveMap';
@@ -21,13 +22,6 @@ import {
   ResultsSkeleton,
 } from './components/StatesViews';
 import { PLACES } from './data/places';
-
-const VIEW_STATES = [
-  { id: 'default', label: 'Resultados' },
-  { id: 'loading', label: 'Carregando' },
-  { id: 'empty', label: 'Vazio' },
-  { id: 'error', label: 'Erro' },
-];
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('explore');
@@ -55,6 +49,18 @@ export default function App() {
   const [pendingIntent, setPendingIntent] = useState(null); // null | 'register-place'
   const [returnPage, setReturnPage] = useState('explore');
 
+  // Sempre reposiciona o scroll no topo ao trocar de página ou abrir Login/Cadastro (inclusive vindo do footer)
+  useEffect(() => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const id = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [currentPage, authModeSeq]);
+
   const handleOpenRegisterPlace = () => {
     if (isAuthenticated) {
       setRegisterOpen(true);
@@ -65,7 +71,6 @@ export default function App() {
     setAuthInitialMode('register');
     setAuthModeSeq((n) => n + 1);
     setCurrentPage('login');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleOpenLogin = () => {
@@ -74,7 +79,6 @@ export default function App() {
     setAuthInitialMode('login');
     setAuthModeSeq((n) => n + 1);
     setCurrentPage('login');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleAuthComplete = () => {
@@ -408,75 +412,19 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[#E5E0D6] bg-[#FFFFFF] py-12">
-        <div className="max-w-[1280px] mx-auto px-4 md:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-[8px] bg-[#172B24] text-[#FFFFFF] flex items-center justify-center">
-              <PawPrint className="w-5 h-5" strokeWidth={1.75} />
-            </div>
-            <div>
-              <p className="font-heading text-[16px] font-bold text-[#172B24]">
-                PetPodeIr
-              </p>
-              <p className="text-[14px] text-[#66706B]">
-                Regras pet-friendly verificadas em todo o Brasil.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-6 text-[14px] text-[#4B5550]">
-            <a href="#explorar" className="hover:text-[#D9531E]">
-              Explorar locais
-            </a>
-            <a href="#como-funciona" className="hover:text-[#D9531E]">
-              Como verificamos as regras
-            </a>
-            <button
-              type="button"
-              onClick={() => setRegisterOpen(true)}
-              className="text-[#D9531E] font-semibold hover:underline cursor-pointer"
-            >
-              Cadastrar estabelecimento
-            </button>
-          </div>
-        </div>
-
-        {/* Discreet State Review Bar in Footer */}
-        <div className="max-w-[1280px] mx-auto px-4 md:px-8 mt-8 pt-6 border-t border-[#E5E0D6] flex flex-wrap items-center justify-between gap-4">
-          <span className="text-[14px] text-[#66706B]">
-            Pré-visualizar estados da lista:
-          </span>
-          <div
-            className="inline-flex flex-wrap items-center gap-2"
-            role="group"
-            aria-label="Visualizar estados da interface"
-          >
-            {VIEW_STATES.map((st) => {
-              const active = effectiveState === st.id;
-              return (
-                <button
-                  key={st.id}
-                  type="button"
-                  onClick={() => {
-                    setViewState(st.id);
-                    document
-                      .querySelector('section[aria-label="Resultados encontrados"]')
-                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }}
-                  className={`h-9 px-3 rounded-[8px] border text-[14px] font-medium transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#172B24] border-[#172B24] text-[#FFFFFF]'
-                      : 'bg-[#FAF7F2] border-[#E5E0D6] text-[#4B5550] hover:border-[#172B24]'
-                  }`}
-                >
-                  {st.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </footer>
+      {/* Footer integrado como chão da cena */}
+      <Footer
+        onNavigate={(page) => {
+          setCurrentPage(page);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onSelectCategory={(cat) => {
+          setViewState('default');
+          setCategory(cat);
+        }}
+        onOpenRegisterPlace={handleOpenRegisterPlace}
+        onOpenLogin={handleOpenLogin}
+      />
 
       {/* Place Rules Slide-Over Drawer */}
       <PlaceDetailDrawer
